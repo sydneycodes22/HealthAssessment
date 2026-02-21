@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<patientReport>
+    <bloodPressure>60.0</bloodPressure>
+    <bmi>50.0</bmi>
+    <cholesterol>40.0</cholesterol>
+    <glucose>30.0</glucose>
+    <triglycerides>20.0</triglycerides>
+    <bloodPressureStatus>Low</bloodPressureStatus>
+    <bmiStatus>Obese</bmiStatus>
+    <cholesterolStatus>Excellent</cholesterolStatus>
+    <glucoseStatus>Hypoglycemia</glucoseStatus>
+    <triglyceridesStatus>Optimal</triglyceridesStatus>
+</patientReport>
