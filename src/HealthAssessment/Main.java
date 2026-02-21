@@ -12,7 +12,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws Exception{
         Parent root = FXMLLoader.load(getClass().getResource("HealthAssessment.fxml"));
         primaryStage.setTitle("Individual Health Assessment Program");
-        primaryStage.setScene(new Scene(root, 575, 425));
+        primaryStage.setScene(new Scene(root, 625, 550));
         primaryStage.show();
     }
 

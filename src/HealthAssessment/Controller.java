@@ -5,9 +5,10 @@ import java.io.File;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import java.io.File;
 import jakarta.xml.bind.JAXBException;
+import java.awt.TextArea;
 
 public class Controller {
     @FXML
@@ -114,10 +115,10 @@ private void handleFileSave() {
         JaxbUtil.save(report, new File(path));
         showAlert("Saved report to:\n" + path);
 
-    } catch (JAXBException ex) {
-        showAlert("XML Save Error:\n" + ex.getMessage());
-    } catch (Exception ex) {
-        showAlert("Save failed:\n" + ex.getMessage());
+    } catch (JAXBException e) {
+        showAlert("XML Save Error:\n" + e.getMessage());
+    } catch (Exception e) {
+        showAlert("Save failed:\n" + e.getMessage());
     }
 }
 
@@ -136,6 +137,12 @@ private void handleFileSave() {
             
             cholesterolField.setText(String.valueOf(report.getCholesterol()));
             cholesterolStatusLabel.setText(report.getCholesterolStatus());
+
+            ldlField.setText(String.valueOf(report.getLdl()));
+            ldlStatusLabel.setText(report.getLdlStatus());
+
+            hdlField.setText(String.valueOf(report.getHdl()));
+            hdlStatusLabel.setText(report.getHdlStatus());
             
             glucoseField.setText(String.valueOf(report.getGlucose()));
             glucoseStatusLabel.setText(report.getGlucoseStatus());
@@ -147,10 +154,10 @@ private void handleFileSave() {
 
             showAlert("Loaded report from:\n" + path);
 
-        } catch (JAXBException ex) {
-            showAlert("XML Load Error:\n" + ex.getMessage());
-        } catch (Exception ex) {
-            showAlert("Load failed:\n" + ex.getMessage());
+        } catch (JAXBException e) {
+            showAlert("XML Load Error:\n" + e.getMessage());
+        } catch (Exception e) {
+            showAlert("Load failed:\n" + e.getMessage());
         }
     }
 
@@ -199,6 +206,8 @@ private void handleFileSave() {
         bloodPressureField.clear();
         bmiField.clear();
         cholesterolField.clear();
+        ldlField.clear();
+        hdlField.clear();
         glucoseField.clear();
         tryglyceridesField.clear();
         filePathField.clear();
@@ -206,6 +215,8 @@ private void handleFileSave() {
         bloodPressureStatusLabel.setText("...");
         bmiStatusLabel.setText("...");
         cholesterolStatusLabel.setText("...");
+        ldlStatusLabel.setText("...");
+        hdlStatusLabel.setText("...");
         glucoseStatusLabel.setText("...");
         tryglyceridesStatusLabel.setText("...");
     }
@@ -216,13 +227,19 @@ private void handleFileSave() {
     }
 
     private void showAlert(String message) {
-        // Show an alert with the given message
+
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Individual Health Assessment Program");
         alert.setHeaderText(null);
-        alert.setContentText(message);
+
+        TextArea textArea = new TextArea(message);
+        textArea.setWrapText(true);
+        textArea.setEditable(false);
+        textArea.setPrefWidth(500);
+        textArea.setPrefHeight(150);
+
+        alert.getDialogPane().setContent(textArea);
+
         alert.showAndWait();
     }
-
-
 }
